@@ -11,6 +11,8 @@ class ConfirmationViewController: UIViewController {
 
     @IBOutlet weak var messageLabel: UILabel!
 
+    var selectedClub: Club?
+
     var studentName = "Club Member"
     var wantsReminders = false
     var selectedRole = "Member"
@@ -25,12 +27,16 @@ class ConfirmationViewController: UIViewController {
             : "Meeting reminders are turned off."
 
         // The message proves that all values were passed from the welcome screen.
-        messageLabel.text = """
+        var message = """
         Welcome, \(studentName)!
 
         You are joining Campus Club Connect as a \(selectedRole).
 
         \(reminderMessage)
         """
+        if let club = selectedClub {
+            message += "\n\nClub: \(club.name ?? "Unnamed Club")\nCategory: \(club.category ?? "Other")"
+        }
+        messageLabel.text = message
     }
 }

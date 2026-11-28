@@ -6,9 +6,20 @@
 //
 
 import UIKit
+import CoreData
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    lazy var persistentContainer: NSPersistentContainer = {
+        let container = NSPersistentContainer(name: "ClubConnect")
+        container.loadPersistentStores { _, error in
+            if let error = error {
+                fatalError("Unable to load club store: \(error)")
+            }
+        }
+        return container
+    }()
 
 
 

@@ -9,6 +9,12 @@ import UIKit
 
 class WelcomeViewController: UIViewController {
 
+    private enum DefaultsKey {
+        static let studentName = "studentName"
+        static let notificationsEnabled = "notificationsEnabled"
+        static let selectedRoleIndex = "selectedRoleIndex"
+    }
+
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var nameTextField: UITextField!
     @IBOutlet weak var reminderSwitch: UISwitch!
@@ -19,14 +25,33 @@ class WelcomeViewController: UIViewController {
 
         navigationItem.title = "Welcome"
         titleLabel.text = "Campus Club Connect"
+        let defaults = UserDefaults.standard
+        nameTextField.text = defaults.string(forKey: DefaultsKey.studentName) ?? ""
+        reminderSwitch.isOn = defaults.object(forKey: DefaultsKey.notificationsEnabled) == nil
+            ? true : defaults.bool(forKey: DefaultsKey.notificationsEnabled)
+        let savedRole = defaults.integer(forKey: DefaultsKey.selectedRoleIndex)
+        roleSegmentedControl.selectedSegmentIndex = (0..<roleSegmentedControl.numberOfSegments).contains(savedRole) ? savedRole : 0
     }
 
     @IBAction func joinButtonTapped(_ sender: UIButton) {
         nameTextField.resignFirstResponder()
+        saveWelcomeChoices()
         performSegue(withIdentifier: "ShowConfirmationSegue", sender: sender)
     }
 
+    private func saveWelcomeChoices() {
+        let defaults = UserDefaults.standard
+        defaults.set(nameTextField.text ?? "", forKey: DefaultsKey.studentName)
+        defaults.set(reminderSwitch.isOn, forKey: DefaultsKey.notificationsEnabled)
+        defaults.set(roleSegmentedControl.selectedSegmentIndex, forKey: DefaultsKey.selectedRoleIndex)
+    }
+
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "ShowClubListSegue" {
+            nameTextField.resignFirstResponder()
+            saveWelcomeChoices()
+            return
+        }
         guard segue.identifier == "ShowConfirmationSegue",
               let confirmationViewController = segue.destination as? ConfirmationViewController else {
             return
