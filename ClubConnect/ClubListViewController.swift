@@ -15,8 +15,62 @@ final class ClubListViewController: UITableViewController {
         navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(addClub))
         loadClubs()
         if clubs.isEmpty {
-            seedClubs()
+            do {
+                replaceClubs(with: try ClubService.bundledClubs())
+            } catch {
+                print("Bundled clubs unavailable: \(error.localizedDescription)")
+            }
+        }
+        refreshControl = UIRefreshControl()
+        refreshControl?.addTarget(self, action: #selector(refreshClubs), for: .valueChanged)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        refreshClubs()
+    }
+
+    @objc private func refreshClubs() {
+        ClubService.fetchClubs { [weak self] result in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.refreshControl?.endRefreshing()
+                switch result {
+                case .success(let remoteClubs):
+                    self.replaceClubs(with: remoteClubs)
+                case .failure(let error):
+                    // Existing Core Data rows remain available when offline.
+                    print("Using saved clubs: \(error.localizedDescription)")
+                    if !UserDefaults.standard.bool(forKey: "hasLoadedMP3Clubs") {
+                        do {
+                            self.replaceClubs(with: try ClubService.bundledClubs())
+                        } catch {
+                            print("Bundled clubs unavailable: \(error.localizedDescription)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func replaceClubs(with remoteClubs: [ClubDTO]) {
+        let request: NSFetchRequest<Club> = Club.fetchRequest()
+        do {
+            for club in try context.fetch(request) {
+                context.delete(club)
+            }
+            for item in remoteClubs {
+                let club = Club(context: context)
+                club.name = item.name
+                club.category = item.category
+                club.iconName = item.iconName
+            }
+            try context.save()
+            UserDefaults.standard.set(true, forKey: "hasLoadedMP3Clubs")
             loadClubs()
+        } catch {
+            context.rollback()
+            print("Club sync could not be saved: \(error.localizedDescription)")
         }
     }
 
@@ -29,23 +83,6 @@ final class ClubListViewController: UITableViewController {
         } catch {
             showError("Could not load clubs: \(error.localizedDescription)")
         }
-    }
-
-    private func seedClubs() {
-        // Seed only an empty store so relaunches cannot duplicate the sample records.
-        let samples = [
-            ("Art Circle", "Arts", "paintpalette"),
-            ("Code Society", "Technology", "chevron.left.forwardslash.chevron.right"),
-            ("Green Team", "Environment", "leaf"),
-            ("Sports Club", "Athletics", "figure.run")
-        ]
-        for (name, category, iconName) in samples {
-            let club = Club(context: context)
-            club.name = name
-            club.category = category
-            club.iconName = iconName
-        }
-        saveClubs()
     }
 
     private func saveClubs() {

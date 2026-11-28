@@ -1,0 +1,7 @@
+[
+  {"name":"Astronomy Guild","category":"Science","iconName":"moon.stars"},
+  {"name":"Campus Makers","category":"Technology","iconName":"hammer"},
+  {"name":"Dance Collective","category":"Performing Arts","iconName":"figure.dance"},
+  {"name":"Eco Volunteers","category":"Environment","iconName":"leaf"},
+  {"name":"Literary Circle","category":"Literature","iconName":"book"}
+]

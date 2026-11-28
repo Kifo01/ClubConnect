@@ -33,29 +33,36 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Campus Club Connect" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="title-label">
-                                <rect key="frame" x="32" y="204" width="329" height="33.666666666666657"/>
+                                <rect key="frame" x="32" y="188" width="329" height="33.666666666666657"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Discover activities, choose your role, and register your interest in one tap." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="subtitle-label">
-                                <rect key="frame" x="32" y="249.66666666666666" width="329" height="40.666666666666657"/>
+                                <rect key="frame" x="32" y="233.66666666666666" width="329" height="40.666666666666657"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                             </label>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="ClubLogo" translatesAutoresizingMaskIntoConstraints="NO" id="logo-view">
-                                <rect key="frame" x="126.66666666666669" y="318.33333333333331" width="140" height="140"/>
+                                <rect key="frame" x="151.66666666666666" y="290.33333333333331" width="90" height="90"/>
                                 <color key="backgroundColor" systemColor="systemTealColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="140" id="logo-height"/>
-                                    <constraint firstAttribute="width" constant="140" id="logo-width"/>
+                                    <constraint firstAttribute="height" constant="90" id="logo-height"/>
+                                    <constraint firstAttribute="width" constant="90" id="logo-width"/>
                                 </constraints>
                             </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="choose-photo-button">
+                                <rect key="frame" x="148" y="388.33333333333331" width="97" height="30"/>
+                                <state key="normal" title="Choose Photo"/>
+                                <connections>
+                                    <action selector="choosePhotoTapped:" destination="welcome-vc" eventType="touchUpInside" id="choose-photo-action"/>
+                                </connections>
+                            </button>
                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Student name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="name-field">
-                                <rect key="frame" x="32" y="490.33333333333331" width="329" height="33.999999999999943"/>
+                                <rect key="frame" x="32" y="430.33333333333331" width="329" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="name"/>
                             </textField>
                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="switch-row">
-                                <rect key="frame" x="32" y="552.33333333333337" width="329" height="28"/>
+                                <rect key="frame" x="32" y="476.33333333333331" width="329" height="28"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Meeting reminders" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="switch-label">
                                         <rect key="frame" x="0.0" y="4" width="256" height="20.333333333333332"/>
@@ -67,14 +74,14 @@
                                 </subviews>
                             </stackView>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="role-control">
-                                <rect key="frame" x="32" y="608.33333333333337" width="329" height="32"/>
+                                <rect key="frame" x="32" y="516.33333333333337" width="329" height="32"/>
                                 <segments>
                                     <segment title="Member"/>
                                     <segment title="Officer"/>
                                 </segments>
                             </segmentedControl>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="join-button">
-                                <rect key="frame" x="32" y="679.33333333333337" width="329" height="50"/>
+                                <rect key="frame" x="32" y="563.33333333333337" width="329" height="50"/>
                                 <color key="backgroundColor" systemColor="systemBlueColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="join-height"/>
@@ -87,44 +94,57 @@
                                     <action selector="joinButtonTapped:" destination="welcome-vc" eventType="touchUpInside" id="join-action"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="browse-button">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="browse-button">
+                                <rect key="frame" x="149.66666666666666" y="617.33333333333337" width="94" height="30"/>
                                 <state key="normal" title="Browse Clubs"/>
                                 <connections>
                                     <segue destination="club-list-vc" kind="show" identifier="ShowClubListSegue" id="browse-segue"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="map-button">
+                                <rect key="frame" x="151" y="651.33333333333337" width="91" height="30"/>
+                                <state key="normal" title="Campus Map"/>
+                                <connections>
+                                    <segue destination="campus-map-vc" kind="show" id="map-segue"/>
                                 </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="welcome-safe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="browse-button" firstAttribute="centerX" secondItem="welcome-safe" secondAttribute="centerX" id="browse-center"/>
+                            <constraint firstItem="browse-button" firstAttribute="top" secondItem="join-button" secondAttribute="bottom" constant="4" id="browse-top"/>
                             <constraint firstItem="name-field" firstAttribute="leading" secondItem="title-label" secondAttribute="leading" id="field-leading"/>
-                            <constraint firstItem="name-field" firstAttribute="top" secondItem="logo-view" secondAttribute="bottom" constant="32" id="field-top"/>
+                            <constraint firstItem="name-field" firstAttribute="top" secondItem="choose-photo-button" secondAttribute="bottom" constant="12" id="field-top"/>
                             <constraint firstItem="name-field" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" id="field-trailing"/>
                             <constraint firstItem="join-button" firstAttribute="leading" secondItem="title-label" secondAttribute="leading" id="join-leading"/>
-                            <constraint firstItem="join-button" firstAttribute="top" secondItem="role-control" secondAttribute="bottom" constant="40" id="join-top"/>
+                            <constraint firstItem="join-button" firstAttribute="top" secondItem="role-control" secondAttribute="bottom" constant="16" id="join-top"/>
                             <constraint firstItem="join-button" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" id="join-trailing"/>
-                            <constraint firstItem="browse-button" firstAttribute="top" secondItem="join-button" secondAttribute="bottom" constant="12" id="browse-top"/>
-                            <constraint firstItem="browse-button" firstAttribute="centerX" secondItem="welcome-safe" secondAttribute="centerX" id="browse-center"/>
-                            <constraint firstItem="welcome-safe" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="browse-button" secondAttribute="bottom" constant="12" id="browse-bottom"/>
                             <constraint firstItem="logo-view" firstAttribute="centerX" secondItem="welcome-safe" secondAttribute="centerX" id="logo-center"/>
-                            <constraint firstItem="logo-view" firstAttribute="top" secondItem="subtitle-label" secondAttribute="bottom" constant="28" id="logo-top"/>
+                            <constraint firstItem="logo-view" firstAttribute="top" secondItem="subtitle-label" secondAttribute="bottom" constant="16" id="logo-top"/>
+                            <constraint firstItem="welcome-safe" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="map-button" secondAttribute="bottom" constant="12" id="map-bottom"/>
+                            <constraint firstItem="map-button" firstAttribute="centerX" secondItem="welcome-safe" secondAttribute="centerX" id="map-center"/>
+                            <constraint firstItem="map-button" firstAttribute="top" secondItem="browse-button" secondAttribute="bottom" constant="4" id="map-top"/>
+                            <constraint firstItem="choose-photo-button" firstAttribute="centerX" secondItem="welcome-safe" secondAttribute="centerX" id="photo-center"/>
+                            <constraint firstItem="choose-photo-button" firstAttribute="top" secondItem="logo-view" secondAttribute="bottom" constant="8" id="photo-top"/>
                             <constraint firstItem="role-control" firstAttribute="leading" secondItem="title-label" secondAttribute="leading" id="role-leading"/>
-                            <constraint firstItem="role-control" firstAttribute="top" secondItem="switch-row" secondAttribute="bottom" constant="28" id="role-top"/>
+                            <constraint firstItem="role-control" firstAttribute="top" secondItem="switch-row" secondAttribute="bottom" constant="12" id="role-top"/>
                             <constraint firstItem="role-control" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" id="role-trailing"/>
                             <constraint firstItem="subtitle-label" firstAttribute="leading" secondItem="title-label" secondAttribute="leading" id="subtitle-leading"/>
                             <constraint firstItem="subtitle-label" firstAttribute="top" secondItem="title-label" secondAttribute="bottom" constant="12" id="subtitle-top"/>
                             <constraint firstItem="subtitle-label" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" id="subtitle-trailing"/>
                             <constraint firstItem="switch-row" firstAttribute="leading" secondItem="title-label" secondAttribute="leading" id="switch-leading"/>
-                            <constraint firstItem="switch-row" firstAttribute="top" secondItem="name-field" secondAttribute="bottom" constant="28" id="switch-top"/>
+                            <constraint firstItem="switch-row" firstAttribute="top" secondItem="name-field" secondAttribute="bottom" constant="12" id="switch-top"/>
                             <constraint firstItem="switch-row" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" id="switch-trailing"/>
                             <constraint firstItem="title-label" firstAttribute="leading" secondItem="welcome-safe" secondAttribute="leading" constant="32" id="title-leading"/>
-                            <constraint firstItem="title-label" firstAttribute="top" secondItem="welcome-safe" secondAttribute="top" constant="32" id="title-top"/>
+                            <constraint firstItem="title-label" firstAttribute="top" secondItem="welcome-safe" secondAttribute="top" constant="16" id="title-top"/>
                             <constraint firstItem="welcome-safe" firstAttribute="trailing" secondItem="title-label" secondAttribute="trailing" constant="32" id="title-trailing"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Welcome" id="welcome-nav-item"/>
                     <connections>
                         <outlet property="nameTextField" destination="name-field" id="out-name"/>
+                        <outlet property="profileImageView" destination="logo-view" id="out-profile"/>
                         <outlet property="reminderSwitch" destination="reminder-switch" id="out-switch"/>
                         <outlet property="roleSegmentedControl" destination="role-control" id="out-role"/>
                         <outlet property="titleLabel" destination="title-label" id="out-title"/>
@@ -135,50 +155,72 @@
             </objects>
             <point key="canvasLocation" x="0.0" y="0.0"/>
         </scene>
-        <!--Club Directory-->
+        <!--Campus Clubs-->
         <scene sceneID="scene-clubs">
             <objects>
                 <tableViewController id="club-list-vc" customClass="ClubListViewController" customModule="ClubConnect" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="78" id="club-table">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="78" sectionHeaderHeight="22" sectionFooterHeight="22" id="club-table">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="ClubCell" rowHeight="78" id="club-cell" customClass="ClubCell" customModule="ClubConnect" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="78"/>
+                                <rect key="frame" x="0.0" y="50" width="393" height="78"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="club-content">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="78"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <subviews>
                                         <imageView contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="club-icon">
-                                            <constraints><constraint firstAttribute="width" constant="40" id="icon-width"/><constraint firstAttribute="height" constant="40" id="icon-height"/></constraints>
+                                            <rect key="frame" x="16" y="19" width="40" height="40"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="40" id="icon-height"/>
+                                                <constraint firstAttribute="width" constant="40" id="icon-width"/>
+                                            </constraints>
                                         </imageView>
-                                        <label opaque="NO" text="Club Name" translatesAutoresizingMaskIntoConstraints="NO" id="club-name"><color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/><fontDescription key="fontDescription" type="boldSystem" pointSize="17"/><color key="textColor" systemColor="labelColor"/></label>
-                                        <label opaque="NO" text="Category" translatesAutoresizingMaskIntoConstraints="NO" id="club-category"><color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/><fontDescription key="fontDescription" type="system" pointSize="14"/><color key="textColor" systemColor="secondaryLabelColor"/></label>
+                                        <label opaque="NO" contentMode="scaleToFill" text="Club Name" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="club-name">
+                                            <rect key="frame" x="72" y="14.999999999999998" width="305" height="20.333333333333329"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        </label>
+                                        <label opaque="NO" contentMode="scaleToFill" text="Category" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="club-category">
+                                            <rect key="frame" x="72" y="39.333333333333336" width="305" height="17"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        </label>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstItem="club-icon" firstAttribute="leading" secondItem="club-content" secondAttribute="leading" constant="16" id="icon-leading"/>
-                                        <constraint firstItem="club-icon" firstAttribute="centerY" secondItem="club-content" secondAttribute="centerY" id="icon-centery"/>
-                                        <constraint firstItem="club-name" firstAttribute="leading" secondItem="club-icon" secondAttribute="trailing" constant="16" id="name-leading"/>
-                                        <constraint firstItem="club-name" firstAttribute="top" secondItem="club-content" secondAttribute="top" constant="15" id="name-top"/>
-                                        <constraint firstItem="club-content" firstAttribute="trailing" secondItem="club-name" secondAttribute="trailing" constant="16" id="name-trailing"/>
                                         <constraint firstItem="club-category" firstAttribute="leading" secondItem="club-name" secondAttribute="leading" id="category-leading"/>
                                         <constraint firstItem="club-category" firstAttribute="top" secondItem="club-name" secondAttribute="bottom" constant="4" id="category-top"/>
                                         <constraint firstItem="club-category" firstAttribute="trailing" secondItem="club-name" secondAttribute="trailing" id="category-trailing"/>
+                                        <constraint firstItem="club-icon" firstAttribute="centerY" secondItem="club-content" secondAttribute="centerY" id="icon-centery"/>
+                                        <constraint firstItem="club-icon" firstAttribute="leading" secondItem="club-content" secondAttribute="leading" constant="16" id="icon-leading"/>
+                                        <constraint firstItem="club-name" firstAttribute="leading" secondItem="club-icon" secondAttribute="trailing" constant="16" id="name-leading"/>
+                                        <constraint firstItem="club-name" firstAttribute="top" secondItem="club-content" secondAttribute="top" constant="15" id="name-top"/>
+                                        <constraint firstAttribute="trailing" secondItem="club-name" secondAttribute="trailing" constant="16" id="name-trailing"/>
                                     </constraints>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <outlet property="iconView" destination="club-icon" id="out-icon"/>
-                                    <outlet property="clubNameLabel" destination="club-name" id="out-club-name"/>
                                     <outlet property="categoryLabel" destination="club-category" id="out-category"/>
+                                    <outlet property="clubNameLabel" destination="club-name" id="out-club-name"/>
+                                    <outlet property="iconView" destination="club-icon" id="out-icon"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
-                        <connections><outlet property="dataSource" destination="club-list-vc" id="club-data"/><outlet property="delegate" destination="club-list-vc" id="club-delegate"/></connections>
+                        <connections>
+                            <outlet property="dataSource" destination="club-list-vc" id="club-data"/>
+                            <outlet property="delegate" destination="club-list-vc" id="club-delegate"/>
+                        </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Campus Clubs" id="clubs-nav"/>
-                    <connections><segue destination="confirm-vc" kind="show" identifier="ShowClubDetailSegue" id="club-detail-segue"/></connections>
+                    <connections>
+                        <segue destination="confirm-vc" kind="show" identifier="ShowClubDetailSegue" id="club-detail-segue"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="clubs-first" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="668" y="112"/>
         </scene>
         <!--Confirmation-->
         <scene sceneID="scene-confirm">
@@ -210,12 +252,45 @@
             </objects>
             <point key="canvasLocation" x="840" y="0.0"/>
         </scene>
+        <!--Campus Map-->
+        <scene sceneID="scene-map">
+            <objects>
+                <viewController id="campus-map-vc" customClass="CampusMapViewController" customModule="ClubConnect" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="map-root-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <subviews>
+                            <mapView translatesAutoresizingMaskIntoConstraints="NO" id="campus-map-view"/>
+                            <label opaque="NO" text="Checking your location…" textAlignment="center" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="distance-label">
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="map-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="campus-map-view" firstAttribute="top" secondItem="map-safe" secondAttribute="top" id="map-view-top"/>
+                            <constraint firstItem="campus-map-view" firstAttribute="leading" secondItem="map-safe" secondAttribute="leading" id="map-view-leading"/>
+                            <constraint firstItem="map-safe" firstAttribute="trailing" secondItem="campus-map-view" secondAttribute="trailing" id="map-view-trailing"/>
+                            <constraint firstItem="distance-label" firstAttribute="top" secondItem="campus-map-view" secondAttribute="bottom" constant="16" id="distance-top"/>
+                            <constraint firstItem="distance-label" firstAttribute="leading" secondItem="map-safe" secondAttribute="leading" constant="20" id="distance-leading"/>
+                            <constraint firstItem="map-safe" firstAttribute="trailing" secondItem="distance-label" secondAttribute="trailing" constant="20" id="distance-trailing"/>
+                            <constraint firstItem="map-safe" firstAttribute="bottom" secondItem="distance-label" secondAttribute="bottom" constant="20" id="distance-bottom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Campus Map" id="map-nav"/>
+                    <connections>
+                        <outlet property="mapView" destination="campus-map-view" id="out-map-view"/>
+                        <outlet property="distanceLabel" destination="distance-label" id="out-distance"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="map-first" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="club-detail-segue"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <image name="ClubLogo" width="640" height="639"/>
-        <systemColor name="labelColor">
-            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
